@@ -34,8 +34,22 @@ export async function developerAdmin(
   })
   const { data: caller } = await admin.auth.getUser(token)
   const email = caller.user?.email?.toLowerCase()
-  if (!email || !DEVELOPER_EMAILS.includes(email))
-    return { error: Response.json({ error: "Not allowed." }, { status: 403 }) }
+  if (!email)
+    return {
+      error: Response.json(
+        { error: "Your sign-in has expired. Sign out and sign in again." },
+        { status: 401 }
+      ),
+    }
+  if (!DEVELOPER_EMAILS.includes(email))
+    return {
+      error: Response.json(
+        {
+          error: `Not allowed: you are signed in as ${email}, which is not a developer account.`,
+        },
+        { status: 403 }
+      ),
+    }
 
   return { admin }
 }

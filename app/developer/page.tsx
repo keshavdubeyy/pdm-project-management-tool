@@ -4,6 +4,7 @@ import * as React from "react"
 
 import { EmptyState, MetricTile, PageHeader } from "@/components/common"
 import { HealthPanel } from "@/app/developer/health-panel"
+import { ResetPasswordPanel } from "@/app/developer/reset-password-panel"
 import { Badge } from "@/components/untitled/base/badges/badges"
 import type { Health } from "@/app/api/developer/health/route"
 import type {
@@ -136,6 +137,8 @@ export default function DeveloperPage() {
         title="Developer dashboard"
         description="Who has signed in, who has not, and who is adding meeting notes and progress."
       />
+
+      <ResetPasswordPanel people={load.people} />
 
       <FunnelPanel funnel={load.funnel} />
 
