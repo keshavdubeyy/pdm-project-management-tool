@@ -18,9 +18,10 @@ const PUBLIC_ROUTES = [
   "/updates",
   "/repository",
   "/submit-project",
+  "/dt-slot-bookings",
 ]
 /** Inside a public area, but for the coordinator only. */
-const PRIVATE_ROUTES = ["/repository/manage"]
+const PRIVATE_ROUTES = ["/repository/manage", "/dt-slot-bookings/responses"]
 
 /** The frame around every page, and the gate in front of it.
  *
@@ -66,6 +67,7 @@ export function AppFrame({ children }: { children: React.ReactNode }) {
     pathname.startsWith("/signin") ||
     pathname.startsWith("/get-password") ||
     pathname.startsWith("/submit-project") ||
+    pathname.startsWith("/dt-slot-bookings") ||
     (pathname.startsWith("/repository") && !isPrivate)
   )
     return <>{children}</>
