@@ -3,8 +3,8 @@
  * Untitled UI names. Do not add shadcn-style colour aliases that reuse them. */
 @theme {
     /* FONT FAMILY */
-    --font-body: var(--font-inter, "Inter"), -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    --font-display: var(--font-inter, "Inter"), -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-body: var(--font-oracle, "ABC Oracle"), -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-display: var(--font-exposure, "Exposure Trial"), var(--font-oracle, "ABC Oracle"), -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     --font-mono: ui-monospace, "Roboto Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
     /* FONT SIZE */

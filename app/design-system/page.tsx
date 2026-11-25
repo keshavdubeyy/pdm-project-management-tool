@@ -355,7 +355,7 @@ export default function DesignSystemPage() {
         <SectionHeading>Type</SectionHeading>
         <p className="mb-4 max-w-2xl text-meta text-muted-foreground">
           Named by role rather than by size, so a table header cannot drift into
-          a heading. Set in Inter, as Untitled UI specifies. Where figures need
+          a heading. Page, stat, title and section are set in Exposure; everything else in ABC Oracle. Where figures need
           to line up, a column of dates for instance, use the{" "}
           <code className="text-foreground">tabular-nums</code> class.
         </p>
