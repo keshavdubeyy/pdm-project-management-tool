@@ -20,7 +20,7 @@ import { canViewProject } from "@/lib/permissions"
 import { useProjectsStore } from "@/lib/store"
 import type { Person } from "@/lib/types"
 
-import { ChevronLeft, Lock01, SearchLg } from "@untitledui/icons"
+import { ChevronLeft, Lock01, SearchLg } from "@/components/icons"
 
 type SortState = SortDescriptor
 

@@ -17,7 +17,7 @@ import {
 import { useProjectsStore } from "@/lib/store"
 import { cn } from "@/lib/utils"
 
-import { SearchLg, Users01 } from "@untitledui/icons"
+import { SearchLg, Users01 } from "@/components/icons"
 
 type SortState = SortDescriptor
 

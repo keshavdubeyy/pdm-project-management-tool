@@ -8,7 +8,7 @@ import { Input } from "@/components/untitled/base/input/input"
 import { NativeSelect } from "@/components/untitled/base/select/select-native"
 import { type PublicRepoProject } from "@/lib/repository"
 
-import { SearchLg } from "@untitledui/icons"
+import { SearchLg } from "@/components/icons"
 
 import { GlassSheet, Tile } from "./tile"
 

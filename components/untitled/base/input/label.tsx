@@ -1,7 +1,7 @@
 "use client"
 
 import type { ReactNode, Ref } from "react"
-import { HelpCircle } from "@untitledui/icons"
+import { HelpCircle } from "@/components/icons"
 import type { LabelProps as AriaLabelProps } from "react-aria-components"
 import { Label as AriaLabel } from "react-aria-components"
 import {

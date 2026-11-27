@@ -28,7 +28,7 @@ import {
   LinkExternal01,
   Loading02,
   Trash01,
-} from "@untitledui/icons"
+} from "@/components/icons"
 
 /** One checkpoint, opened beside whatever you were looking at.
  *

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation"
 import { Badge } from "@/components/untitled/base/badges/badges"
 import { batchName, getPublished } from "@/lib/repository"
 
-import { ChevronLeft, Link01 } from "@untitledui/icons"
+import { ChevronLeft, Link01 } from "@/components/icons"
 
 export const dynamic = "force-dynamic"
 

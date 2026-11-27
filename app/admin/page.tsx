@@ -29,7 +29,7 @@ import { useProjectsStore } from "@/lib/store"
 import { report } from "@/lib/toast"
 import type { MilestoneTemplateItem, Team } from "@/lib/types"
 
-import { Plus, Trash01 } from "@untitledui/icons"
+import { Plus, Trash01 } from "@/components/icons"
 
 /** The coordinator's back room: allocation, the calendar, and the record of
  * who changed what. */

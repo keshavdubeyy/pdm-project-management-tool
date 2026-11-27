@@ -7,7 +7,7 @@ import {
   Clock,
   FlipBackward,
   Send01,
-} from "@untitledui/icons"
+} from "@/components/icons"
 
 /** Everything the interface knows about a milestone status, in one place.
  *

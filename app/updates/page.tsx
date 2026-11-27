@@ -8,7 +8,7 @@ import {
   type ProgressUpdate,
 } from "@/lib/progress"
 
-import { ChevronDown, Link01 } from "@untitledui/icons"
+import { ChevronDown, Link01 } from "@/components/icons"
 
 function List({ label, items }: { label: string; items?: string[] }) {
   if (!items || items.length === 0) return null

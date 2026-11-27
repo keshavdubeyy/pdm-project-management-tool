@@ -10,7 +10,7 @@ import type { RepoProject, RepoStatus } from "@/lib/repository"
 import { useProjectsStore } from "@/lib/store"
 import { createClient } from "@/utils/supabase/client"
 
-import { Eye, EyeOff, Trash01 } from "@untitledui/icons"
+import { Eye, EyeOff, Trash01 } from "@/components/icons"
 
 import type { ProjectExtras } from "../(public)/browser"
 

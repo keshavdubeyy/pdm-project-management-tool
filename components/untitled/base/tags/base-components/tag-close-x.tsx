@@ -1,7 +1,7 @@
 "use client"
 
 import type { RefAttributes } from "react"
-import { XClose } from "@untitledui/icons"
+import { XClose } from "@/components/icons"
 import {
   Button as AriaButton,
   type ButtonProps as AriaButtonProps,

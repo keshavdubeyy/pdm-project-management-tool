@@ -47,7 +47,7 @@ which live in `components/untitled` (React Aria underneath) and are used as inst
 are in `styles/theme.css` unchanged; `app/globals.css` maps the older names the app
 used (`background`, `primary`, `border` …) onto them and loads the React Aria
 variants plugin the components need. Dark mode is the `.dark-mode` class, set by
-next-themes. Icons are `@untitledui/icons`.
+next-themes. Icons are Hugeicons (`@hugeicons/react` + `@hugeicons/core-free-icons`), always imported via `@/components/icons`.
 
 Where Untitled UI has nothing free to use, the app builds the piece from its tokens:
 toasts (its notifications component is PRO-only; ours is Sonner plus Untitled's

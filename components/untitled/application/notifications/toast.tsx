@@ -1,6 +1,6 @@
 "use client"
 
-import { AlertCircle, CheckCircle } from "@untitledui/icons"
+import { AlertCircle, CheckCircle } from "@/components/icons"
 import { Toaster as SonnerToaster, toast as sonner } from "sonner"
 import { CloseButton } from "@/components/untitled/base/buttons/close-button"
 import { cx } from "@/utils/cx"

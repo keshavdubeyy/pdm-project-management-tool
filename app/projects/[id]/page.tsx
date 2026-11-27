@@ -33,7 +33,7 @@ import { report } from "@/lib/toast"
 import type { Project } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
-import { LinkExternal01, Paperclip, Users01 } from "@untitledui/icons"
+import { LinkExternal01, Paperclip, Users01 } from "@/components/icons"
 
 /** A project's whole life on one page.
  *

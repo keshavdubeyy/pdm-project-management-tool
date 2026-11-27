@@ -13,7 +13,7 @@ import { report } from "@/lib/toast"
 import type { Artefact } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
-import { Eye, LinkExternal01, Trash01 } from "@untitledui/icons"
+import { Eye, LinkExternal01, Trash01 } from "@/components/icons"
 
 /** A piece of work that lives somewhere else.
  *

@@ -63,7 +63,7 @@ import {
   Shield01,
   UserCheck01,
   Users01,
-} from "@untitledui/icons"
+} from "@/components/icons"
 
 /** The design system, as a page in the product rather than a slide about it.
  *

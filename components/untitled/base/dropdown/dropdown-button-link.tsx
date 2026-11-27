@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronDown, Trash01 } from "@untitledui/icons"
+import { ChevronDown, Trash01 } from "@/components/icons"
 import { Button as AriaButton } from "react-aria-components"
 import { Dropdown } from "@/components/untitled/base/dropdown/dropdown"
 import { cx } from "@/utils/cx"

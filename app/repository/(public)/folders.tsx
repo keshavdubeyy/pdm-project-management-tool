@@ -5,7 +5,7 @@ import * as React from "react"
 import { Input } from "@/components/untitled/base/input/input"
 import { BATCHES, type PublicRepoProject } from "@/lib/repository"
 
-import { SearchLg } from "@untitledui/icons"
+import { SearchLg } from "@/components/icons"
 
 import { ProjectGrid, matches, type ProjectExtras } from "./browser"
 import { GlassFolder, Tile } from "./tile"

@@ -15,7 +15,7 @@ import {
   useRef,
   useState,
 } from "react"
-import { SearchLg } from "@untitledui/icons"
+import { SearchLg } from "@/components/icons"
 import type {
   ComboBoxProps as AriaComboBoxProps,
   GroupProps as AriaGroupProps,

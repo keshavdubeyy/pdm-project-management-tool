@@ -2,7 +2,7 @@
 
 import type { FC, ReactNode, Ref, RefAttributes } from "react"
 import { isValidElement } from "react"
-import { ChevronDown } from "@untitledui/icons"
+import { ChevronDown } from "@/components/icons"
 import type { SelectProps as AriaSelectProps } from "react-aria-components"
 import {
   Button as AriaButton,

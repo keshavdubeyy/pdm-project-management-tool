@@ -19,7 +19,7 @@ import { useProjectsStore } from "@/lib/store"
 import type { MilestoneStatus } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
-import { Grid01 } from "@untitledui/icons"
+import { Grid01 } from "@/components/icons"
 
 /** The calendar, at the scope your role has.
  *

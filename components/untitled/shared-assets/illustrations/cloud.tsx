@@ -1,7 +1,7 @@
 "use client"
 
 import type { HTMLAttributes } from "react"
-import { SearchLg } from "@untitledui/icons"
+import { SearchLg } from "@/components/icons"
 import { cx } from "@/utils/cx"
 
 export interface IllustrationProps extends HTMLAttributes<HTMLDivElement> {

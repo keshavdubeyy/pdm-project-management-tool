@@ -25,7 +25,7 @@ import {
   SearchLg,
   Stars01,
   SwitchHorizontal01,
-} from "@untitledui/icons"
+} from "@/components/icons"
 
 /** Everything reachable from one keystroke.
  *

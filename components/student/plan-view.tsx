@@ -8,7 +8,7 @@ import { AWAITING_TEAM } from "@/lib/status"
 import { useProjectsStore } from "@/lib/store"
 import { cn } from "@/lib/utils"
 
-import { ChevronDown, ChevronRight } from "@untitledui/icons"
+import { ChevronDown, ChevronRight } from "@/components/icons"
 
 /** The programme plan, read the way the sheet reads: every semester, phase and
  * checkpoint on one scrolling page, with Semester → Phase pinned beside it.

@@ -10,7 +10,7 @@ import { playNotificationSound, soundEnabled, unlockAudio } from "@/lib/sound"
 import { useProjectsStore } from "@/lib/store"
 import type { AppNotification } from "@/lib/types"
 
-import { Bell01 } from "@untitledui/icons"
+import { Bell01 } from "@/components/icons"
 
 /** How old a notification can be and still be announced as it arrives. A
  * browser that was asleep and wakes up to a backlog should not throw a banner

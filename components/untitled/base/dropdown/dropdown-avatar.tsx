@@ -9,7 +9,7 @@ import {
   Moon01,
   Settings01,
   User01,
-} from "@untitledui/icons"
+} from "@/components/icons"
 import type { Selection } from "react-aria-components"
 import { Button as AriaButton, SubmenuTrigger } from "react-aria-components"
 import { Avatar } from "@/components/untitled/base/avatar/avatar"

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { Copy01, Download01, LinkExternal01, XClose } from "@untitledui/icons"
+import { Copy01, Download01, LinkExternal01, XClose } from "@/components/icons"
 
 import { Button } from "@/components/untitled/base/buttons/button"
 import { DT_DAYS, DT_SLOTS, dtSlotLabel } from "@/lib/dt-slots"

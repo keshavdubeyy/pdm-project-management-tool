@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronDown, SearchLg } from "@untitledui/icons"
+import { ChevronDown, SearchLg } from "@/components/icons"
 import type { Selection } from "react-aria-components"
 import { Autocomplete, SearchField, useFilter } from "react-aria-components"
 import { Button } from "@/components/untitled/base/buttons/button"

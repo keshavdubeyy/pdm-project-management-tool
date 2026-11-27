@@ -1,6 +1,6 @@
 import type { Role } from "@/lib/types"
 
-import type { Grid01 } from "@untitledui/icons"
+import type { Grid01 } from "@/components/icons"
 
 /** Navigation and reach, defined once.
  *

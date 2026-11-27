@@ -1,6 +1,6 @@
 "use client"
 
-import { ChevronDown, Copy01, TerminalSquare } from "@untitledui/icons"
+import { ChevronDown, Copy01, TerminalSquare } from "@/components/icons"
 import { Button } from "@/components/untitled/base/buttons/button"
 import { Dropdown } from "@/components/untitled/base/dropdown/dropdown"
 import {

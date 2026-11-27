@@ -6,7 +6,7 @@ import { notFound, useParams } from "next/navigation"
 import { Button } from "@/components/untitled/base/buttons/button"
 import { BATCHES } from "@/lib/repository"
 
-import { ChevronLeft, Download01 } from "@untitledui/icons"
+import { ChevronLeft, Download01 } from "@/components/icons"
 
 import { RepositoryBrowser } from "../../../(public)/browser"
 import { TileSkeletons } from "../../../(public)/tile"

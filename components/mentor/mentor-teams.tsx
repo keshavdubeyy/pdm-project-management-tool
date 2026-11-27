@@ -10,7 +10,7 @@ import { personById } from "@/lib/selectors"
 import { useProjectsStore } from "@/lib/store"
 import type { Person } from "@/lib/types"
 
-import { SearchLg, Users01 } from "@untitledui/icons"
+import { SearchLg, Users01 } from "@/components/icons"
 
 /** A mentor's Teams page: the teams they mentor. Opening one lands on the same
  * two tabs the students see, so there is one thing to learn. */

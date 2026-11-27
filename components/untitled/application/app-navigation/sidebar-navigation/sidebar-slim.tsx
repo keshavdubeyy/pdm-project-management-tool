@@ -2,7 +2,7 @@
 
 import type { FC } from "react"
 import { useState } from "react"
-import { DotsVertical, LifeBuoy01, Settings01 } from "@untitledui/icons"
+import { DotsVertical, LifeBuoy01, Settings01 } from "@/components/icons"
 import { AnimatePresence, motion } from "motion/react"
 import {
   Button as AriaButton,

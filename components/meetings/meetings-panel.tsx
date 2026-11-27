@@ -23,7 +23,7 @@ import {
   Edit05,
   LinkExternal01,
   Plus,
-} from "@untitledui/icons"
+} from "@/components/icons"
 
 /** Meetings, minutes and what came out of them.
  *

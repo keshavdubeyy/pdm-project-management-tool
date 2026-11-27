@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react"
 import { useState } from "react"
-import { SearchLg } from "@untitledui/icons"
+import { SearchLg } from "@/components/icons"
 import { AnimatePresence, motion } from "motion/react"
 import { Input } from "@/components/untitled/base/input/input"
 import { UntitledLogo } from "@/components/untitled/foundations/logo/untitledui-logo"

@@ -19,7 +19,7 @@ import { fetchActivity } from "@/lib/remote"
 import { useProjectsStore } from "@/lib/store"
 import type { ActivityEvent } from "@/lib/types"
 
-import { ChevronLeft, Download01, SearchLg } from "@untitledui/icons"
+import { ChevronLeft, Download01, SearchLg } from "@/components/icons"
 
 const PAGE = 50
 

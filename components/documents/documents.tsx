@@ -33,7 +33,7 @@ import {
   File06,
   LinkExternal01,
   Trash01,
-} from "@untitledui/icons"
+} from "@/components/icons"
 
 /** The project's documentation: every link the team has gathered, in one place,
  * with the checkpoints each one supports.

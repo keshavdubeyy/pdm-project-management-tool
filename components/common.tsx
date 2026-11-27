@@ -17,7 +17,7 @@ import { statusMeta } from "@/lib/status"
 import type { MilestoneStatus, Person } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
-/** Any icon from `@untitledui/icons`, or anything else that takes a class. */
+/** Any icon from `@/components/icons` (Hugeicons), or anything else that takes a class. */
 export type IconComponent = React.ComponentType<{
   className?: string
   "aria-hidden"?: boolean | "true" | "false"

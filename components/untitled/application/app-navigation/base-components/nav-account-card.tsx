@@ -9,7 +9,7 @@ import {
   Plus,
   Settings01,
   User01,
-} from "@untitledui/icons"
+} from "@/components/icons"
 import { useFocusManager } from "react-aria"
 import type {
   DialogProps as AriaDialogProps,

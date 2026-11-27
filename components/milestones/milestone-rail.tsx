@@ -6,7 +6,7 @@ import type { MilestoneView } from "@/lib/selectors"
 import { statusMeta } from "@/lib/status"
 import { cn } from "@/lib/utils"
 
-import { Flag02 } from "@untitledui/icons"
+import { Flag02 } from "@/components/icons"
 
 /** The twelve checkpoints as a rail.
  *

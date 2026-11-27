@@ -24,7 +24,7 @@ import {
   Paperclip,
   UploadCloud01,
   XClose,
-} from "@untitledui/icons"
+} from "@/components/icons"
 
 /** Weekly progress, for the student's own team.
  *

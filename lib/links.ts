@@ -11,7 +11,7 @@ import {
   Play,
   PresentationChart01,
   Stars01,
-} from "@untitledui/icons"
+} from "@/components/icons"
 
 /** Recognising where a pasted link lives.
  *

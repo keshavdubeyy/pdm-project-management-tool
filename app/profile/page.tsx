@@ -14,7 +14,7 @@ import { initialsOf, personById } from "@/lib/selectors"
 import { useProjectsStore } from "@/lib/store"
 import { report } from "@/lib/toast"
 
-import { Trash01, UploadCloud01 } from "@untitledui/icons"
+import { Trash01, UploadCloud01 } from "@/components/icons"
 
 const MAX_BYTES = 2 * 1024 * 1024
 const TYPES = ["image/png", "image/jpeg", "image/webp"]

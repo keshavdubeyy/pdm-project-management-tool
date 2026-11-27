@@ -19,7 +19,7 @@ import { useProjectsStore } from "@/lib/store"
 import { report } from "@/lib/toast"
 import type { Project } from "@/lib/types"
 
-import { ChevronLeft, Edit05, Plus, Trash01, Users01 } from "@untitledui/icons"
+import { ChevronLeft, Edit05, Plus, Trash01, Users01 } from "@/components/icons"
 
 /** The student's home: three tabs and nothing else.
  *

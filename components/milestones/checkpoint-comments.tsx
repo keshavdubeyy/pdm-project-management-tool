@@ -28,7 +28,7 @@ import { report } from "@/lib/toast"
 import type { Person, ProgressComment } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
-import { Edit05, Trash01 } from "@untitledui/icons"
+import { Edit05, Trash01 } from "@/components/icons"
 
 /** Who can be tagged with @ in this section's boxes. */
 const MentionPeople = React.createContext<Mentionable[]>([])

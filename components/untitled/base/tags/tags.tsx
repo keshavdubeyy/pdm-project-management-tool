@@ -8,7 +8,7 @@ import {
   useContext,
   useState,
 } from "react"
-import { User01 } from "@untitledui/icons"
+import { User01 } from "@/components/icons"
 import {
   Tag as AriaTag,
   TagGroup as AriaTagGroup,

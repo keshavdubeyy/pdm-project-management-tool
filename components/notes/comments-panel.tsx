@@ -11,7 +11,7 @@ import { useProjectsStore } from "@/lib/store"
 import type { NoteComment } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
-import { MessageSquare01, SearchLg, XClose } from "@untitledui/icons"
+import { MessageSquare01, SearchLg, XClose } from "@/components/icons"
 
 /** The right-hand column of a note: every comment, newest thread last, with
  * replies nested one level under the comment they answer. */

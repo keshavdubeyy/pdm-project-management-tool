@@ -10,7 +10,7 @@ import { Dropdown } from "@/components/untitled/base/dropdown/dropdown"
 import { signOutOfServer } from "@/lib/auth"
 import { useProjectsStore } from "@/lib/store"
 
-import { ChevronDown, LogOut01, Moon01, Sun, SwitchHorizontal01, User01 } from "@untitledui/icons"
+import { ChevronDown, LogOut01, Moon01, Sun, SwitchHorizontal01, User01 } from "@/components/icons"
 
 /** Who you are, and the few things that belong to you: profile, appearance,
  * sign out. */

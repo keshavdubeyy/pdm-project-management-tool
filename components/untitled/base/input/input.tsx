@@ -9,7 +9,7 @@ import {
   useContext,
   useState,
 } from "react"
-import { Eye, EyeOff, HelpCircle, InfoCircle } from "@untitledui/icons"
+import { Eye, EyeOff, HelpCircle, InfoCircle } from "@/components/icons"
 import type {
   InputProps as AriaInputProps,
   TextFieldProps as AriaTextFieldProps,

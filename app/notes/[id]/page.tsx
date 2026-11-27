@@ -22,7 +22,7 @@ import { report } from "@/lib/toast"
 import type { Note } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
-import { ChevronLeft, Trash01 } from "@untitledui/icons"
+import { ChevronLeft, Trash01 } from "@/components/icons"
 
 /** One note, as a page, written in markdown.
  *

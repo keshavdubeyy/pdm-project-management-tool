@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 
 import { BATCHES, listPublished } from "@/lib/repository"
 
-import { ChevronLeft } from "@untitledui/icons"
+import { ChevronLeft } from "@/components/icons"
 
 import { RepositoryBrowser } from "../../browser"
 

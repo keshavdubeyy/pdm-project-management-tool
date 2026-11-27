@@ -1,7 +1,7 @@
 "use client"
 
 import type { PropsWithChildren, ReactNode } from "react"
-import { X as CloseIcon, Menu02 } from "@untitledui/icons"
+import { X as CloseIcon, Menu02 } from "@/components/icons"
 import {
   Button as AriaButton,
   Dialog as AriaDialog,

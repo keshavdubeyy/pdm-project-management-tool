@@ -14,7 +14,7 @@ import { milestoneViews, personById } from "@/lib/selectors"
 import { useProjectsStore } from "@/lib/store"
 import { report } from "@/lib/toast"
 
-import { LinkExternal01, Trash01 } from "@untitledui/icons"
+import { LinkExternal01, Trash01 } from "@/components/icons"
 
 /** For a link inside a clickable row: its press is its own, and does not also
  * count as a click on the row. */

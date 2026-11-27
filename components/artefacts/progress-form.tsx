@@ -13,7 +13,7 @@ import {
   Plus,
   Trash01,
   XClose,
-} from "@untitledui/icons"
+} from "@/components/icons"
 
 export type ProgressValues = { label: string; url: string; note: string }
 

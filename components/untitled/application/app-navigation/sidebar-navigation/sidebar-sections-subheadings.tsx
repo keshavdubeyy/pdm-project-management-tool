@@ -1,6 +1,6 @@
 "use client"
 
-import { SearchLg } from "@untitledui/icons"
+import { SearchLg } from "@/components/icons"
 import { ButtonUtility } from "@/components/untitled/base/buttons/button-utility"
 import { UntitledLogo } from "@/components/untitled/foundations/logo/untitledui-logo"
 import { MobileNavigationHeader } from "../base-components/mobile-header"

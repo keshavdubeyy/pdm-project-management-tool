@@ -26,7 +26,7 @@ import {
   Plus,
   Trash01,
   XClose,
-} from "@untitledui/icons"
+} from "@/components/icons"
 
 /** An action is a verb, one named owner, and a date.
  *

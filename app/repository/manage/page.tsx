@@ -5,7 +5,7 @@ import Link from "next/link"
 import { Button } from "@/components/untitled/base/buttons/button"
 import { BATCHES } from "@/lib/repository"
 
-import { LinkExternal01 } from "@untitledui/icons"
+import { LinkExternal01 } from "@/components/icons"
 
 import { BatchFolders } from "../(public)/folders"
 import { TileSkeletons } from "../(public)/tile"

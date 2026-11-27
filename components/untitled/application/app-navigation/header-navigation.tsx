@@ -1,7 +1,7 @@
 "use client"
 
 import { type FC, type ReactNode } from "react"
-import { Bell01, LifeBuoy01, SearchLg, Settings01 } from "@untitledui/icons"
+import { Bell01, LifeBuoy01, SearchLg, Settings01 } from "@/components/icons"
 import { TabList, Tabs } from "@/components/untitled/application/tabs/tabs"
 import { BadgeWithDot } from "@/components/untitled/base/badges/badges"
 import { DropdownAccountButton } from "@/components/untitled/base/dropdown/dropdown-account-button"

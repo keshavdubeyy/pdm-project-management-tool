@@ -15,7 +15,7 @@ import { useProjectsStore } from "@/lib/store"
 import type { Project } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
-import { Lock01, SearchLg } from "@untitledui/icons"
+import { Lock01, SearchLg } from "@/components/icons"
 
 type Filter = "all" | "waiting" | "drifting" | "done"
 

@@ -16,7 +16,7 @@ import {
   Edit01,
   HelpCircle,
   Trash01,
-} from "@untitledui/icons"
+} from "@/components/icons"
 import type {
   CellProps as AriaCellProps,
   ColumnProps as AriaColumnProps,

@@ -1,6 +1,6 @@
 "use client"
 
-import { Plus } from "@untitledui/icons"
+import { Plus } from "@/components/icons"
 import type { ButtonProps as AriaButtonProps } from "react-aria-components"
 import {
   Tooltip as AriaTooltip,

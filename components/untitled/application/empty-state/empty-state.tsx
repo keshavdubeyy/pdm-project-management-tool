@@ -3,7 +3,7 @@
 import type { ComponentProps, ComponentPropsWithRef, ReactNode } from "react"
 import { Children, createContext, isValidElement, useContext } from "react"
 import { FileIcon } from "@untitledui/file-icons"
-import { SearchLg } from "@untitledui/icons"
+import { SearchLg } from "@/components/icons"
 import { FeaturedIcon as FeaturedIconbase } from "@/components/untitled/foundations/featured-icon/featured-icon"
 import type { BackgroundPatternProps } from "@/components/untitled/shared-assets/background-patterns"
 import { BackgroundPattern } from "@/components/untitled/shared-assets/background-patterns"

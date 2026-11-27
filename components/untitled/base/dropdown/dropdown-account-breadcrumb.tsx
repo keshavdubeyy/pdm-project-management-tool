@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronSelectorVertical } from "@untitledui/icons"
+import { ChevronSelectorVertical } from "@/components/icons"
 import {
   Button as AriaButton,
   MenuItem as AriaMenuItem,

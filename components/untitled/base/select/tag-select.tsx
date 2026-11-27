@@ -14,7 +14,7 @@ import React, {
   useRef,
   useState,
 } from "react"
-import { SearchLg } from "@untitledui/icons"
+import { SearchLg } from "@/components/icons"
 import { FocusScope, useFilter, useFocusManager } from "react-aria"
 import type {
   ComboBoxProps as AriaComboBoxProps,

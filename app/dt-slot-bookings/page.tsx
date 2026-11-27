@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Calendar, CheckCircle, Download01, Mail01 } from "@untitledui/icons"
+import { Calendar, CheckCircle, Download01, Mail01 } from "@/components/icons"
 
 import { Button } from "@/components/untitled/base/buttons/button"
 import { Input } from "@/components/untitled/base/input/input"

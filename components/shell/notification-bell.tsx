@@ -36,7 +36,7 @@ import {
   Send01,
   VolumeMax,
   VolumeX,
-} from "@untitledui/icons"
+} from "@/components/icons"
 
 const KIND_ICON: Record<NotificationKind, typeof Bell01> = {
   deadline: AlarmClock,

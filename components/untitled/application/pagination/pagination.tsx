@@ -7,7 +7,7 @@ import {
   ChevronLeftDouble,
   ChevronRight,
   ChevronRightDouble,
-} from "@untitledui/icons"
+} from "@/components/icons"
 import {
   ButtonGroup,
   ButtonGroupItem,

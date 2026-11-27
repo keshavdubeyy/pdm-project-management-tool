@@ -13,7 +13,7 @@ import {
   RefreshCcw02,
   Scissors01,
   Star01,
-} from "@untitledui/icons"
+} from "@/components/icons"
 import type { Selection } from "react-aria-components"
 import { SubmenuTrigger } from "react-aria-components"
 import { Button } from "@/components/untitled/base/buttons/button"

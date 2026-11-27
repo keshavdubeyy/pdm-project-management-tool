@@ -1,6 +1,6 @@
 "use client"
 
-import { ChevronDown } from "@untitledui/icons"
+import { ChevronDown } from "@/components/icons"
 import { SubmenuTrigger } from "react-aria-components"
 import { Button } from "@/components/untitled/base/buttons/button"
 import { Dropdown } from "@/components/untitled/base/dropdown/dropdown"

@@ -13,7 +13,7 @@ import { useProjectsStore } from "@/lib/store"
 import { report } from "@/lib/toast"
 import { cn } from "@/lib/utils"
 
-import { Plus } from "@untitledui/icons"
+import { Plus } from "@/components/icons"
 
 /** Paste a link, get a labelled artefact.
  *

@@ -1,7 +1,7 @@
 "use client"
 
 import type { MouseEventHandler, ReactNode } from "react"
-import { X as CloseX } from "@untitledui/icons"
+import { X as CloseX } from "@/components/icons"
 import { Dot } from "@/components/untitled/foundations/dot-icon"
 import { cx } from "@/utils/cx"
 import type {
