@@ -435,7 +435,15 @@ export function ProjectsProvider({ children }: { children: React.ReactNode }) {
 
   // Another tab wrote. Pick it up so a mentor watching in a second window sees
   // a submission land without refreshing.
-  React.useEffect(() => subscribeToChanges(() => setDb(loadDatabase())), [])
+  React.useEffect(
+    () =>
+      subscribeToChanges(() => {
+        const next = loadDatabase()
+        dbRef.current = next
+        setDb(next)
+      }),
+    []
+  )
 
   const commit = React.useCallback((next: Database) => {
     if (!previewRef.current) pushDiff(dbRef.current, next) // preview
@@ -570,12 +578,17 @@ export function ProjectsProvider({ children }: { children: React.ReactNode }) {
       audit?: { action: string; subject: string; detail?: string },
       log?: LogInput | LogInput[]
     ) => {
-      const next: Database = structuredClone(db)
+      // Start from the latest state, never the rendered one. commit() deletes
+      // on the server whatever is missing from `next`, so a copy that predates
+      // a row someone else just added (a dialog opened before it arrived, say)
+      // would delete that row for everyone.
+      const base = dbRef.current
+      const next: Database = structuredClone(base)
       mutate(next)
       // Whatever notices this change created are from the person making it, so
       // the panel can show who. Set here once, not at each place that notifies.
       if (actor) {
-        const had = new Set(db.notifications.map((n) => n.id))
+        const had = new Set(base.notifications.map((n) => n.id))
         next.notifications = next.notifications.map((n) =>
           had.has(n.id) || n.actorId ? n : { ...n, actorId: actor.person.id }
         )
@@ -610,7 +623,7 @@ export function ProjectsProvider({ children }: { children: React.ReactNode }) {
         )
       }
     },
-    [actor, commit, db]
+    [actor, commit]
   )
 
   const notify = (
