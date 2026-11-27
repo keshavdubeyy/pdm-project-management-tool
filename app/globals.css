@@ -522,3 +522,24 @@
     height 180ms ease,
     box-shadow 150ms ease !important;
 }
+
+/* The announcement banner, when its line is wider than the screen: two copies
+   side by side, moved left by one copy's width (half the track) and looped.
+   The component sets the duration from the line's length. */
+@keyframes banner-ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.banner-ticker {
+  animation: banner-ticker 20s linear infinite;
+}
+.banner-ticker:hover,
+.banner-ticker:active {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .banner-ticker {
+    animation: none;
+  }
+}

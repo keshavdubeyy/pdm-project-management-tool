@@ -3,6 +3,7 @@
 import * as React from "react"
 import { usePathname, useRouter } from "next/navigation"
 
+import { AnnouncementBanner } from "@/components/announcements"
 import { PreviewSwitcher } from "@/components/dev/preview-switcher"
 import { PasswordSetupPrompt } from "@/components/password-setup-prompt"
 import { ProjectTitlePrompt } from "@/components/project-title-prompt"
@@ -74,6 +75,7 @@ export function AppFrame({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-svh flex-col">
+      <AnnouncementBanner />
       <AppTopbar />
       <LiveNotifications />
       {session.preview && <PreviewSwitcher floating />}
