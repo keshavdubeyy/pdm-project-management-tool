@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { DueBadge, StatusText } from "@/components/common"
+import { JuryWidget } from "@/components/jury-widget"
 import { buildPlan, type PlanSemester } from "@/lib/plan"
 import { milestoneViews } from "@/lib/selectors"
 import { AWAITING_TEAM } from "@/lib/status"
@@ -24,7 +25,7 @@ export function PlanView({
   projectId: string
   onOpen: (templateId: string) => void
 }) {
-  const { db } = useProjectsStore()
+  const { db, actor } = useProjectsStore()
   const plan = React.useMemo(
     () => buildPlan(milestoneViews(db, [projectId])),
     [db, projectId]
@@ -95,37 +96,40 @@ export function PlanView({
       ref={root}
       className="grid items-start gap-8 lg:grid-cols-[20rem_minmax(0,1fr)]"
     >
-      {/* Pinned under the top bar; scrolls inside itself if it is ever taller
-        than the screen. */}
-      <nav
-        aria-label="Programme plan"
-        className="space-y-4 rounded-xl border border-border p-3 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto"
-      >
-        {plan.map((sem) => (
-          <div key={sem.key} className="space-y-1">
-            <Row
-              strong
-              expanded={!closed.has(sem.key)}
-              selected={false}
-              onToggle={() => toggle(sem.key)}
-              onSelect={() => jump(sem.key)}
-              label={`Semester ${sem.semester}`}
-            />
-            {!closed.has(sem.key) && (
-              <div className="ml-4 space-y-1 border-l border-border pl-2">
-                {sem.phases.map((phase) => (
-                  <Row
-                    key={phase.key}
-                    selected={active === phase.key}
-                    onSelect={() => jump(phase.key)}
-                    label={phase.name}
-                  />
-                ))}
-              </div>
-            )}
-          </div>
-        ))}
-      </nav>
+      {/* Pinned under the top bar, with the jury card under the plan for a
+        student. */}
+      <div className="space-y-4 lg:sticky lg:top-20">
+        <nav
+          aria-label="Programme plan"
+          className="space-y-4 rounded-xl border border-border p-3"
+        >
+          {plan.map((sem) => (
+            <div key={sem.key} className="space-y-1">
+              <Row
+                strong
+                expanded={!closed.has(sem.key)}
+                selected={false}
+                onToggle={() => toggle(sem.key)}
+                onSelect={() => jump(sem.key)}
+                label={`Semester ${sem.semester}`}
+              />
+              {!closed.has(sem.key) && (
+                <div className="ml-4 space-y-1 border-l border-border pl-2">
+                  {sem.phases.map((phase) => (
+                    <Row
+                      key={phase.key}
+                      selected={active === phase.key}
+                      onSelect={() => jump(phase.key)}
+                      label={phase.name}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </nav>
+        {actor?.role === "student" && <JuryWidget compact />}
+      </div>
 
       <div className="min-w-0 space-y-12">
         {plan.map((sem, i) => (
