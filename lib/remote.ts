@@ -1,6 +1,13 @@
 "use client"
 
 import type { ActivityEvent, Database } from "@/lib/types"
+import {
+  explainSaveError,
+  fail,
+  SAVED,
+  withTimeout,
+  type SaveResult,
+} from "@/lib/save-status"
 import { createClient } from "@/utils/supabase/client"
 
 /** The part of the database that lives on the server.
@@ -89,15 +96,36 @@ export async function uploadProgressFile(
   file: File
 ): Promise<{ ok: true; path: string } | { ok: false; reason: string }> {
   const sb = supabase()
-  if (!sb || !(await hasServerSession()))
+  if (!sb)
     return { ok: false, reason: "File storage is not available right now." }
+  if (typeof navigator !== "undefined" && navigator.onLine === false)
+    return { ok: false, reason: fail("offline").reason }
+  if (!(await hasServerSession()))
+    return { ok: false, reason: fail("signed-out").reason }
   const safe = file.name.replace(/[^\w.\- ]+/g, "_")
   const path = `${projectId}/week-${week}/${Date.now()}-${safe}`
-  const { error } = await sb.storage
-    .from(PROGRESS_BUCKET)
-    .upload(path, file, { contentType: file.type || undefined })
-  if (error) return { ok: false, reason: error.message }
+  try {
+    // Big files on a slow connection take a while, so allow a few minutes.
+    const { error } = await withTimeout(
+      sb.storage
+        .from(PROGRESS_BUCKET)
+        .upload(path, file, { contentType: file.type || undefined }),
+      5 * 60_000
+    )
+    if (error) return { ok: false, reason: uploadReason(error) }
+  } catch (error) {
+    return { ok: false, reason: uploadReason(error) }
+  }
   return { ok: true, path }
+}
+
+function uploadReason(error: unknown) {
+  const message = String((error as { message?: string })?.message ?? "")
+  if (/mime type|not supported/i.test(message))
+    return "This type of file is not accepted. Use a PDF, Office file, ZIP or image."
+  const result = explainSaveError(error)
+  if (result.kind === "too-large") return "The file is over 25 MB."
+  return result.reason
 }
 
 /** A short-lived link to a stored file. The bucket is private, so a file can
@@ -136,37 +164,103 @@ export async function fetchShared(): Promise<SharedPartial | null> {
   return out as SharedPartial
 }
 
-/** Send what changed between two states, and nothing else. */
-export function pushDiff(prev: Database, next: Database) {
-  const sb = supabase()
-  if (!sb) return
-  for (const key of KEYS) {
-    const before = new Map((prev[key] as Item[]).map((i) => [i.id, i]))
-    const after = next[key] as Item[]
-    const changed = after.filter((item) => {
-      const old = before.get(item.id)
-      return !old || JSON.stringify(old) !== JSON.stringify(item)
-    })
-    const kept = new Set(after.map((i) => i.id))
-    const removed = [...before.keys()].filter((id) => !kept.has(id))
-    const table = SHARED_TABLES[key]
+/** What one change means for the server, table by table: the items to write
+ * (with what they were before, or nothing when new) and the items to delete.
+ * Kept so a change the server refused can be taken back off the screen. */
+export type SharedDiff = {
+  key: SharedKey
+  changed: { item: Item; before?: Item }[]
+  removed: { item: Item; index: number }[]
+}[]
 
-    if (changed.length > 0) {
-      sb.from(table)
-        .upsert(changed.map(toRow))
-        .then(({ error }) => {
-          if (error) console.warn(`Could not save to ${table}`, error)
-        })
-    }
-    if (removed.length > 0) {
-      sb.from(table)
-        .delete()
-        .in("id", removed)
-        .then(({ error }) => {
-          if (error) console.warn(`Could not delete from ${table}`, error)
-        })
-    }
+export function diffShared(prev: Database, next: Database): SharedDiff {
+  const out: SharedDiff = []
+  for (const key of KEYS) {
+    const prevList = prev[key] as Item[]
+    const before = new Map(prevList.map((i) => [i.id, i]))
+    const after = next[key] as Item[]
+    const changed = after
+      .filter((item) => {
+        const old = before.get(item.id)
+        return !old || JSON.stringify(old) !== JSON.stringify(item)
+      })
+      .map((item) => ({ item, before: before.get(item.id) }))
+    const kept = new Set(after.map((i) => i.id))
+    const removed = prevList
+      .map((item, index) => ({ item, index }))
+      .filter(({ item }) => !kept.has(item.id))
+    if (changed.length || removed.length) out.push({ key, changed, removed })
   }
+  return out
+}
+
+/** How long one save may take before it is reported as timed out. */
+const SAVE_TIMEOUT_MS = 20_000
+
+/** Sends a diff and says whether every part of it landed. No server configured
+ * means the app runs from this browser alone, which counts as saved. */
+export async function pushShared(diff: SharedDiff): Promise<SaveResult> {
+  if (diff.length === 0) return SAVED
+  const sb = supabase()
+  if (!sb) return SAVED
+  if (typeof navigator !== "undefined" && navigator.onLine === false)
+    return fail("offline")
+  if (!(await hasServerSession())) return fail("signed-out")
+
+  const requests: PromiseLike<{ error: unknown }>[] = []
+  for (const { key, changed, removed } of diff) {
+    const table = SHARED_TABLES[key]
+    if (changed.length > 0)
+      requests.push(sb.from(table).upsert(changed.map((c) => toRow(c.item))))
+    if (removed.length > 0)
+      requests.push(
+        sb
+          .from(table)
+          .delete()
+          .in(
+            "id",
+            removed.map((r) => r.item.id)
+          )
+      )
+  }
+  try {
+    const results = await withTimeout(Promise.all(requests), SAVE_TIMEOUT_MS)
+    const failed = results.find((r) => r.error)
+    if (failed) {
+      console.warn("Could not save to the server", failed.error)
+      return explainSaveError(failed.error)
+    }
+    return SAVED
+  } catch (error) {
+    console.warn("Could not save to the server", error)
+    return explainSaveError(error)
+  }
+}
+
+/** Send what changed between two states, and nothing else. */
+export function pushDiff(prev: Database, next: Database): Promise<SaveResult> {
+  return pushShared(diffShared(prev, next))
+}
+
+/** Takes a refused change back off the screen. Only items still exactly as
+ * that change left them are touched, so a later edit is never undone. */
+export function revertDiff(db: Database, diff: SharedDiff): Database {
+  const out = { ...db }
+  for (const { key, changed, removed } of diff) {
+    let list = [...(out[key] as Item[])]
+    for (const { item, before } of changed) {
+      const at = list.findIndex((i) => i.id === item.id)
+      if (at < 0 || JSON.stringify(list[at]) !== JSON.stringify(item)) continue
+      if (before) list[at] = before
+      else list.splice(at, 1)
+    }
+    for (const { item, index } of removed) {
+      if (list.some((i) => i.id === item.id)) continue
+      list = [...list.slice(0, index), item, ...list.slice(index)]
+    }
+    ;(out[key] as Item[]) = list
+  }
+  return out
 }
 
 /** What a browser may seed the server with, and only while the server has none

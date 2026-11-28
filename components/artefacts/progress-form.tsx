@@ -17,6 +17,40 @@ import {
 
 export type ProgressValues = { label: string; url: string; note: string }
 
+/** What a form's submit hands back: true or false at once, or a promise that
+ * waits for the server and gives the reason it failed (null once saved). */
+export type SubmitOutcome = boolean | Promise<string | null>
+
+/** Runs a submit and keeps the sheet honest: busy while the server is asked,
+ * closed only once it has the change, and open with the reason when it does
+ * not, so nothing the person typed is lost. */
+function useSubmit(onDone: () => void) {
+  const [busy, setBusy] = React.useState(false)
+  const [error, setError] = React.useState<string | null>(null)
+  const run = async (outcome: SubmitOutcome) => {
+    setError(null)
+    if (typeof outcome === "boolean") {
+      if (outcome) onDone()
+      return
+    }
+    setBusy(true)
+    const reason = await outcome
+    setBusy(false)
+    if (reason) setError(reason)
+    else onDone()
+  }
+  return { busy, error, run }
+}
+
+function SaveError({ error }: { error: string | null }) {
+  if (!error) return null
+  return (
+    <p role="alert" className="text-sm text-error-primary">
+      Not saved. {error}
+    </p>
+  )
+}
+
 /** The one form for handing in progress: a title, a link and what changed.
  *
  * The Progress tab's upload sheet and a checkpoint's Submit progress sheet are
@@ -46,16 +80,17 @@ export function ProgressForm({
    * "Detailed Project Plan" and not "Untitled"; an edit starts from what was
    * saved. */
   defaults?: Partial<ProgressValues>
-  onSubmit: (values: ProgressValues) => boolean
+  onSubmit: (values: ProgressValues) => SubmitOutcome
   onDone: () => void
 }) {
   const [label, setLabel] = React.useState(defaults?.label ?? "")
   const [url, setUrl] = React.useState(defaults?.url ?? "")
   const [note, setNote] = React.useState(defaults?.note ?? "")
+  const { busy, error, run } = useSubmit(onDone)
 
   const send = () => {
-    if (!url.trim()) return
-    if (onSubmit({ label, url, note })) onDone()
+    if (!url.trim() || busy) return
+    void run(onSubmit({ label, url, note }))
   }
 
   return (
@@ -89,13 +124,19 @@ export function ProgressForm({
           className="flex-1"
         />
         {extra}
+        <SaveError error={error} />
       </SlideoutMenu.Content>
 
       <SlideoutMenu.Footer className="flex justify-end gap-3">
-        <Button color="secondary" onPress={onDone}>
+        <Button color="secondary" isDisabled={busy} onPress={onDone}>
           Cancel
         </Button>
-        <Button isDisabled={!url.trim()} onPress={send}>
+        <Button
+          isDisabled={!url.trim()}
+          isLoading={busy}
+          showTextWhileLoading
+          onPress={send}
+        >
           {confirmLabel}
         </Button>
       </SlideoutMenu.Footer>
@@ -132,9 +173,14 @@ export function MultiProgressForm({
   initial?: { title: string; urls: string[]; note: string }
   /** Gets the title, the links that have an address in order, and the note.
    * Returns true when it worked, and the sheet closes. */
-  onSubmit: (values: { title: string; urls: string[]; note: string }) => boolean
+  onSubmit: (values: {
+    title: string
+    urls: string[]
+    note: string
+  }) => SubmitOutcome
   onDone: () => void
 }) {
+  const { busy, error, run } = useSubmit(onDone)
   const [title, setTitle] = React.useState(initial?.title ?? firstLabel)
   const [urls, setUrls] = React.useState<string[]>(
     initial?.urls.length ? initial.urls : [""]
@@ -201,15 +247,14 @@ export function MultiProgressForm({
     urls.length < MAX_LINKS && (typing === null || typing.trim() !== "")
 
   const send = () => {
-    if (!ready) return
-    if (
+    if (!ready || busy) return
+    void run(
       onSubmit({
         title: title.trim(),
         urls: urls.filter((u) => u.trim()),
         note,
       })
     )
-      onDone()
   }
 
   return (
@@ -318,13 +363,19 @@ export function MultiProgressForm({
           placeholder="A line or two on what is new since last time"
           rows={3}
         />
+        <SaveError error={error} />
       </SlideoutMenu.Content>
 
       <SlideoutMenu.Footer className="flex justify-end gap-3">
-        <Button color="secondary" onPress={onDone}>
+        <Button color="secondary" isDisabled={busy} onPress={onDone}>
           Cancel
         </Button>
-        <Button isDisabled={!ready} onPress={send}>
+        <Button
+          isDisabled={!ready}
+          isLoading={busy}
+          showTextWhileLoading
+          onPress={send}
+        >
           {confirmLabel}
         </Button>
       </SlideoutMenu.Footer>

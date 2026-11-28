@@ -13,11 +13,21 @@ import {
 import {
   appendActivity,
   applyChange,
+  diffShared,
   fetchShared,
   migrateLocal,
   pushDiff,
+  pushShared,
+  revertDiff,
   subscribeShared,
 } from "@/lib/remote"
+import {
+  hasPendingSaves,
+  SAVED,
+  trackSave,
+  type SaveResult,
+} from "@/lib/save-status"
+import { saveFailed } from "@/lib/toast"
 import {
   buildSeedDatabase,
   withDemoActivity,
@@ -409,7 +419,7 @@ export function ProjectsProvider({ children }: { children: React.ReactNode }) {
           // The server may still hold an earlier email for someone; the roster's
           // wins, and the correction is written back for everyone else.
           const next = withSeedEmails(merged)
-          if (next !== merged) pushDiff(merged, next)
+          if (next !== merged) void pushDiff(merged, next)
           saveDatabase(next, { broadcast: false })
           dbRef.current = next
           return next
@@ -445,11 +455,42 @@ export function ProjectsProvider({ children }: { children: React.ReactNode }) {
     []
   )
 
-  const commit = React.useCallback((next: Database) => {
-    if (!previewRef.current) pushDiff(dbRef.current, next) // preview
-    dbRef.current = next
-    setDb(next)
-    saveDatabase(next)
+  /** Shows a change at once and sends it to the server. If the server refuses
+   * it, the change is taken back off the screen and the person is told why,
+   * so nothing looks saved that is not. A form waiting on the save (see
+   * `takeSave`) tells the person itself; anything else gets a toast. */
+  const commit = React.useCallback(
+    (next: Database, what?: string): Promise<SaveResult> => {
+      const diff = previewRef.current ? [] : diffShared(dbRef.current, next) // preview
+      dbRef.current = next
+      setDb(next)
+      saveDatabase(next)
+      if (diff.length === 0) return Promise.resolve(SAVED)
+
+      const saved = pushShared(diff)
+      const entry = trackSave(saved)
+      void saved.then((result) => {
+        if (result.ok) return
+        const reverted = revertDiff(dbRef.current, diff)
+        dbRef.current = reverted
+        setDb(reverted)
+        saveDatabase(reverted)
+        if (!entry.claimed) saveFailed(what, result.reason)
+      })
+      return saved
+    },
+    []
+  )
+
+  // Closing the tab while a save is on its way would lose it without a word.
+  React.useEffect(() => {
+    const warn = (event: BeforeUnloadEvent) => {
+      if (!hasPendingSaves()) return
+      event.preventDefault()
+      event.returnValue = ""
+    }
+    window.addEventListener("beforeunload", warn)
+    return () => window.removeEventListener("beforeunload", warn)
   }, [])
 
   // Deadline reminders. There is no server to run a nightly job, so they are
@@ -606,22 +647,29 @@ export function ProjectsProvider({ children }: { children: React.ReactNode }) {
           ...next.audit,
         ].slice(0, 500)
       }
-      commit(next)
+      const entries = log ? (Array.isArray(log) ? log : [log]) : []
+      const saved = commit(next, entries[0]?.summary)
       // The activity log is written once and kept: it is sent to the server as
       // it happens and is never part of the data that can be edited or cleared.
-      if (log && actor && !previewRef.current /* preview */) {
+      // Only what the server accepted is logged, so the log never records
+      // something that did not happen.
+      if (entries.length && actor && !previewRef.current /* preview */) {
         const at = new Date().toISOString()
-        appendActivity(
-          (Array.isArray(log) ? log : [log]).map((entry) => ({
-            id: id("log"),
-            at,
-            actorId: actor.person.id,
-            actorName: actor.person.name,
-            actorRole: actor.role,
-            ...entry,
-          }))
-        )
+        void saved.then((result) => {
+          if (!result.ok) return
+          appendActivity(
+            entries.map((entry) => ({
+              id: id("log"),
+              at,
+              actorId: actor.person.id,
+              actorName: actor.person.name,
+              actorRole: actor.role,
+              ...entry,
+            }))
+          )
+        })
       }
+      return saved
     },
     [actor, commit]
   )
@@ -2848,9 +2896,10 @@ export function ProjectsProvider({ children }: { children: React.ReactNode }) {
 
   const setDemoData = React.useCallback(
     (on: boolean) => {
-      commit(on ? withDemoActivity(db) : withoutActivity(db))
+      const base = dbRef.current
+      void commit(on ? withDemoActivity(base) : withoutActivity(base))
     },
-    [commit, db]
+    [commit]
   )
 
   const value = React.useMemo<StoreValue>(

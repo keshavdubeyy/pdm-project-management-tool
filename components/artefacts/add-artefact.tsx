@@ -10,7 +10,7 @@ import {
   SERVICE_META,
 } from "@/lib/links"
 import { useProjectsStore } from "@/lib/store"
-import { report } from "@/lib/toast"
+import { reportSaved } from "@/lib/toast"
 import { cn } from "@/lib/utils"
 
 import { Plus } from "@/components/icons"
@@ -36,6 +36,8 @@ export function AddArtefact({
   const [url, setUrl] = React.useState("")
   const [label, setLabel] = React.useState("")
   const [touchedLabel, setTouchedLabel] = React.useState(false)
+  const [busy, setBusy] = React.useState(false)
+  const [error, setError] = React.useState<string | null>(null)
 
   const valid = isValidUrl(url)
   const service = valid ? detectService(url) : null
@@ -45,20 +47,28 @@ export function AddArtefact({
     if (!touchedLabel && valid) setLabel(guessLabel(url))
   }, [touchedLabel, url, valid])
 
-  const submit = (event: React.FormEvent) => {
+  const submit = async (event: React.FormEvent) => {
     event.preventDefault()
-    if (!valid) return
+    if (!valid || busy) return
+    setError(null)
+    setBusy(true)
     const result = addArtefact(projectId, {
       url,
       label,
       milestoneInstanceId: milestoneInstanceId ?? null,
     })
-    if (report(result, "Link added")) {
-      setUrl("")
-      setLabel("")
-      setTouchedLabel(false)
-      onAdded?.()
+    // The fields are only cleared once the server has the link, so a failed
+    // save leaves them filled for another try.
+    const failed = await reportSaved(result, "Link added")
+    setBusy(false)
+    if (failed) {
+      setError(failed)
+      return
     }
+    setUrl("")
+    setLabel("")
+    setTouchedLabel(false)
+    onAdded?.()
   }
 
   return (
@@ -97,11 +107,20 @@ export function AddArtefact({
         />
       </div>
 
+      {error && (
+        <p role="alert" className="text-caption text-destructive">
+          Not saved. {error}
+        </p>
+      )}
+
       <Button
         type="submit"
         size="xs"
         isDisabled={!valid || !label.trim()}
-        iconLeading={Plus}
+        isLoading={busy}
+        showTextWhileLoading
+        // The spinner takes the icon's place while it saves.
+        iconLeading={busy ? undefined : Plus}
       >
         Add link
       </Button>

@@ -20,6 +20,8 @@ const PUBLIC_ROUTES = [
   "/repository",
   "/submit-project",
   "/dt-slot-bookings",
+  // Development only; the page itself answers 404 on the live site.
+  "/devcomp",
 ]
 /** Inside a public area, but for the coordinator only. */
 const PRIVATE_ROUTES = ["/repository/manage", "/dt-slot-bookings/responses"]
@@ -69,6 +71,7 @@ export function AppFrame({ children }: { children: React.ReactNode }) {
     pathname.startsWith("/get-password") ||
     pathname.startsWith("/submit-project") ||
     pathname.startsWith("/dt-slot-bookings") ||
+    pathname.startsWith("/devcomp") ||
     (pathname.startsWith("/repository") && !isPrivate)
   )
     return <>{children}</>

@@ -87,5 +87,5 @@ export function toast({
 
 /** Mount once, near the root. */
 export function Toaster() {
-  return <SonnerToaster position="bottom-right" />
+  return <SonnerToaster position="top-right" />
 }

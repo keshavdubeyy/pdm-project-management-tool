@@ -13,7 +13,7 @@ import {
 } from "@/lib/remote"
 import { personById } from "@/lib/selectors"
 import { useProjectsStore } from "@/lib/store"
-import { report } from "@/lib/toast"
+import { report, reportSaved } from "@/lib/toast"
 import type { WeeklyFile } from "@/lib/types"
 import { pendingWeeks, weekViews, type WeekView } from "@/lib/weekly"
 
@@ -164,6 +164,8 @@ function SubmitForm({
   const [picked, setPicked] = React.useState<Picked[]>([])
   const [sending, setSending] = React.useState(false)
   const [error, setError] = React.useState<string | null>(null)
+  // What is happening while it sends, so a slow upload does not look stuck.
+  const [stage, setStage] = React.useState<string | null>(null)
 
   const add = (list: FileList | null) => {
     if (!list) return
@@ -192,18 +194,31 @@ function SubmitForm({
     setSending(true)
     setError(null)
     const files: WeeklyFile[] = []
-    for (const { file } of picked) {
+    for (const [index, { file }] of picked.entries()) {
+      setStage(
+        picked.length > 1
+          ? `Uploading file ${index + 1} of ${picked.length}…`
+          : "Uploading the file…"
+      )
       const result = await uploadProgressFile(projectId, week, file)
       if (!result.ok) {
-        setError(`${file.name} could not be uploaded. ${result.reason}`)
+        setError(
+          `${file.name} could not be uploaded, so week ${week} was not submitted. ${result.reason}`
+        )
+        setStage(null)
         setSending(false)
         return
       }
       files.push({ name: file.name, size: file.size, path: result.path })
     }
+    setStage("Saving your submission…")
     const outcome = submitWeeklyProgress(projectId, week, { summary, files })
+    const failed = await reportSaved(outcome, `Week ${week} submitted`)
+    setStage(null)
     setSending(false)
-    if (report(outcome, `Week ${week} submitted`)) onDone()
+    // Kept open with what they typed, so trying again is one click.
+    if (failed) setError(`Week ${week} was not submitted. ${failed}`)
+    else onDone()
   }
 
   return (
@@ -282,6 +297,11 @@ function SubmitForm({
             </ul>
           )}
 
+          {stage && !error && (
+            <p role="status" className="text-sm text-tertiary">
+              {stage}
+            </p>
+          )}
           {error && (
             <p role="alert" className="text-sm text-error-primary">
               {error}
@@ -294,7 +314,12 @@ function SubmitForm({
         <Button color="secondary" isDisabled={sending} onPress={onDone}>
           Cancel
         </Button>
-        <Button isDisabled={!canSend} isLoading={sending} onPress={send}>
+        <Button
+          isDisabled={!canSend}
+          isLoading={sending}
+          showTextWhileLoading
+          onPress={send}
+        >
           Submit progress
         </Button>
       </SlideoutMenu.Footer>

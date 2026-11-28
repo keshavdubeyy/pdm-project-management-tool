@@ -23,7 +23,7 @@ import { isMemberOf } from "@/lib/permissions"
 import { buildPlan, checkpointNumbers } from "@/lib/plan"
 import { milestoneViews, personById, type MilestoneView } from "@/lib/selectors"
 import { useProjectsStore } from "@/lib/store"
-import { report } from "@/lib/toast"
+import { report, reportSaved } from "@/lib/toast"
 import type { Artefact } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
@@ -567,12 +567,17 @@ function DocumentEditor({
           onChange={setLinked}
         />
       }
-      onSubmit={({ label, url, note }) => {
+      onSubmit={async ({ label, url, note }) => {
         const result = document
           ? updateArtefact(document.id, { url, label, note, linkedTo: linked })
           : addArtefact(projectId, { url, label, note, linkedTo: linked })
-        if (!report(result, document ? "Document updated" : "Document added"))
-          return false
+        // Wait for the server: the sheet stays open with the reason if the
+        // document did not save, so the person can try again.
+        const failed = await reportSaved(
+          result,
+          document ? "Document updated" : "Document added"
+        )
+        if (failed) return failed
 
         // Linking is the start of handing it in: for any checkpoint it has just
         // been linked to that is still waiting on the team, ask whether to
@@ -589,7 +594,7 @@ function DocumentEditor({
         )
         if (docId && waiting.length > 0)
           onLinked({ docId, label, ids: waiting })
-        return true
+        return null
       }}
       onDone={onDone}
     />

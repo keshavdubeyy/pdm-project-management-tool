@@ -18,7 +18,7 @@ import type { MilestoneView } from "@/lib/selectors"
 import { RETURN_CATEGORY_LABEL } from "@/lib/status"
 import { AWAITING_TEAM } from "@/lib/status"
 import { useProjectsStore } from "@/lib/store"
-import { report } from "@/lib/toast"
+import { report, reportSaved } from "@/lib/toast"
 import type { Artefact } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
@@ -382,7 +382,7 @@ function EditProgress({
             note: artefacts[0].note ?? fallbackNote,
           }}
           onSubmit={({ title, urls, note }) =>
-            report(
+            reportSaved(
               updateProgressEntry(
                 artefacts.map((a) => a.id),
                 { title, urls, note }
@@ -431,7 +431,7 @@ function SubmitDialog({
           confirmLabel="Submit progress"
           firstLabel={view.template.title}
           onSubmit={({ title, urls, note }) =>
-            report(
+            reportSaved(
               submitMilestone(
                 view.instance.id,
                 note,
