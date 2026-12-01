@@ -1,6 +1,5 @@
 import { addDays, daysBetween, formatDate, todayIso } from "@/lib/dates"
 import { milestoneViews } from "@/lib/selectors"
-import { weekViews } from "@/lib/weekly"
 import type {
   AppNotification,
   Database,
@@ -205,7 +204,6 @@ export function studentReminder(
   since = ""
 ): Mail | null {
   const horizon = addDays(today, 7)
-  const start = db.batches[0]?.startDate
   const sections: MailSection[] = []
   const projects = db.projects.filter(
     (p) => !p.archived && p.teamMemberIds.includes(person.id)
@@ -240,25 +238,6 @@ export function studentReminder(
         })
       })
 
-    if (start) {
-      const nowWeek = Math.max(
-        1,
-        Math.floor(daysBetween(start, today) / 7) + 1
-      )
-      weekViews(db, project.id)
-        .filter(
-          (w) => w.status === "pending" && w.week < nowWeek && w.endIso >= since
-        )
-        .forEach((w) =>
-          items.push({
-            title: `Week ${w.week} progress is not filed`,
-            meta: `${formatDate(w.startIso)} to ${formatDate(w.endIso)}`,
-            href: `/projects/${project.id}?tab=progress`,
-            tone: "warn",
-          })
-        )
-    }
-
     if (items.length)
       sections.push({ heading: teamLabel(db, project), items })
   }
@@ -270,7 +249,7 @@ export function studentReminder(
     to: person,
     subject: `${count} thing${count === 1 ? "" : "s"} to do on ProjectGarage`,
     intro:
-      "Overdue work, checkpoints due in the next 7 days, and weekly progress still to file.",
+      "Overdue work and checkpoints due in the next 7 days.",
     sections,
     reason:
       "You get this on Tuesdays and Thursdays, only when there is something to do.",
