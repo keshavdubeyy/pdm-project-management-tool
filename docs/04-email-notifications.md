@@ -30,7 +30,7 @@ The app still has review and accept code, and an announcements page. They keep w
 | Mail | Contents | When |
 |---|---|---|
 | **Activity batch** | Comments and replies on their threads, @mentions, new action items assigned to them, meetings scheduled or changed | 2 to 3 hours after the first unread item; later items merge into the same mail |
-| **Twice-weekly reminder** | Checkpoints due in the next 7 days, overdue checkpoints, weekly progress not filed | 8 am on **Tuesday and Thursday**. Only if there is something to say |
+| **Twice-weekly reminder** | Checkpoints due in the next 7 days and overdue checkpoints | 8 am on **Tuesday and Thursday**. Only if there is something to say |
 
 Why the reminder lists "the next 7 days" and not "7 days" or "1 day" exactly: with two mails a week, an exact-day reminder can be missed. Each mail lists everything due in the next 7 days plus anything overdue.
 
@@ -74,8 +74,8 @@ Proposed definitions, to be confirmed:
 
 | Class | Meaning |
 |---|---|
-| **Going well** | No overdue checkpoint, and weekly progress filed for the latest week |
-| **Lagging** | One overdue checkpoint, or the latest weekly progress missing |
+| **Going well** | No overdue checkpoint |
+| **Lagging** | One overdue checkpoint |
 | **At risk** | Two or more missed checkpoints (also triggers an escalation) |
 | **Coming up** | A checkpoint falls due in the next 14 days |
 
@@ -95,7 +95,7 @@ Run `npx tsx --env-file=.env.local scripts/preview-mails.ts --data demo --send` 
 ## Open decisions
 
 1. **OPEN. Day and time of the weekly mentor report and coordinator digest.** Proposal: Monday 8 am, so it covers the week ahead and the one just gone.
-2. **OPEN. The class definitions above** (going well, lagging, at risk, coming up), in particular whether "weekly progress missing" alone makes a team lagging.
+2. **OPEN. The class definitions above** (going well, lagging, at risk, coming up). Weekly progress is no longer counted, as there is no weekly submission.
 
 Decided: student delay is 2 to 3 hours; student reminders are Tuesday and Thursday at 8 am; escalations are two missed checkpoints and 14 days without activity.
 

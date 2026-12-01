@@ -1,7 +1,6 @@
-import { addDays, currentWeek, daysBetween, todayIso } from "@/lib/dates"
+import { addDays, daysBetween, todayIso } from "@/lib/dates"
 import { batchOverview, type TeamHealth } from "@/lib/overview"
 import { milestoneViews } from "@/lib/selectors"
-import { pendingWeeks, weekViews } from "@/lib/weekly"
 import type { Database } from "@/lib/types"
 
 /** How a team is doing, in the words the weekly mails use.
@@ -26,21 +25,6 @@ export type TeamReport = {
 
 const HANDED_IN = ["accepted", "submitted", "under_review"]
 
-/** Weeks that have ended with no report. The week in progress is not owed yet,
- * so a Monday-morning mail does not call every team late. */
-function unreportedWeeks(
-  db: Database,
-  projectId: string,
-  since: string
-): number[] {
-  const start = db.batches[0]?.startDate
-  if (!start) return []
-  const now = currentWeek(start)
-  return pendingWeeks(weekViews(db, projectId))
-    .filter((w) => w.week < now && w.endIso >= since)
-    .map((w) => w.week)
-}
-
 /** `since` is the day the mails went live: anything that was already late
  * before it is not counted, so the first mail does not announce the past. */
 export function teamReports(
@@ -55,7 +39,6 @@ export function teamReports(
   return overview.teams.map((health) => {
     const { project } = health
     const views = milestoneViews(db, [project.id])
-    const late = unreportedWeeks(db, project.id, since)
     const overdue = views.filter(
       (v) => v.status === "overdue" && v.dueDate >= since
     ).length
@@ -63,12 +46,6 @@ export function teamReports(
     const reasons: string[] = []
     if (overdue > 0)
       reasons.push(`${overdue} checkpoint${overdue === 1 ? "" : "s"} overdue`)
-    if (late.length)
-      reasons.push(
-        late.length === 1
-          ? `Week ${late[0]} progress not reported`
-          : `${late.length} weekly reports missing (weeks ${late.join(", ")})`
-      )
 
     const comingUp = views
       .filter(
